@@ -1,0 +1,89 @@
+version: "v0.4"
+project:
+  name: Balanced semiprimes in short intervals and Erdős problem 462
+  description: >-
+    For every real x ≥ 9.6 × 10³⁷, the open interval from x to
+    x + 384√x(log x)² contains at least (14/3)√x distinct products of two
+    primes, the smaller between √x/2 and √x and the larger between √x and 3√x.
+    The sum of their least prime factors divided by the respective integers is
+    at least 14/9. Hence the same lower bound holds over all composites in the
+    closed interval. The formal proof derives the required local mean-square
+    estimate and applies Alpöge’s formalized theorem on the Riemann hypothesis.
+  authors: [Adam Henriksson]
+  responsible_maintainers: [Adam Henriksson]
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N25", "11N05"]
+sources:
+  - title: A solution to the composite form of Erdős problem 462 under the Riemann hypothesis
+    authors: [Adam Henriksson]
+    id: "doi:10.5281/zenodo.24422158"
+    location: "https://zenodo.org/records/24422158"
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: Version 3, Theorem 1.1 and its composite-sum consequence at C = 384.
+  - title: On Goldbach numbers in short intervals
+    authors: [Andrés Chirre, Markus Valås Hagen]
+    id: "arXiv:2512.23534v1"
+    location: "https://arxiv.org/html/2512.23534v1#S3"
+    type: paper
+    relationship: formalizes
+    note: Section 3, inequality (3.6), specialized to κ = 100, λ = 1.677 and η = 5 × 10⁻¹¹.
+  - title: Old and New Problems and Results in Combinatorial Number Theory
+    authors: [Paul Erdős, Ronald L. Graham]
+    id: "Monographie de l’Enseignement Mathématique 28 (1980), p. 92"
+    location: "https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf"
+    type: book
+    relationship: background
+    note: The short-interval sum is printed over all integers. Restricting the sum to composites gives the stronger assertion treated here.
+  - title: On the sum of least prime factors in short intervals
+    authors: [Xu Zhang]
+    id: "arXiv:2608.24930v2"
+    type: paper
+    relationship: background
+    note: Section 1.1 credits Terence Tao with the reduction to products of two primes near the square root.
+related_formalizations:
+  - id: "https://github.com/leanprover-community/riemann-hypothesis/tree/c72fa175a5edcfeeed9f7bda4cee0fe295f428ae"
+    relationship: builds-on
+    note: The readable edition of Levent Alpöge’s proof supplies riemannHypothesis for Mathlib’s RiemannHypothesis.
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/2a9233e5be32675476ae438bef6f6dd4ba93eb64"
+    relationship: builds-on
+    note: Includes the completed-zeta Hadamard bound.
+  - id: "https://github.com/HaveMindHive/schoenfeld-lean/tree/82172c3d38fe906a197ad64c3daaf3dc6e02af3b"
+    relationship: adapts
+    note: Integrated explicit formula, low-zero certificates and explicit zero counting.
+  - id: "https://github.com/sthubbar/lean-lab-preprints/tree/2fdf0dc222e35d60ab0043d4597b68ebc2abe4cb"
+    relationship: adapts
+    note: Steve Hubbard’s LeanLab files supply parts of the mean-square argument. THIRD_PARTY.md also pins the ThetaPsi.lean revision used for the prime-power comparison.
+  - id: "https://github.com/senamakel/conjectures-lean/tree/f34a5482921096c7f0a7c40e43aca1dc21987635/conjectures/schoenfeld-rh/Vendor/Rosser"
+    relationship: adapts
+    note: Explicit Gamma and digamma estimates. The source notices accompany the port.
+  - id: "https://github.com/lixiang90/jsp-375-selberg-semiprimes/tree/beb0207cfee1a14b8b957a39ab7806a67f92310b"
+    relationship: independent
+    note: Related formalization of the existential composite lower bound using a different argument.
+status:
+  scope: The three compared statements are the balanced-semiprime count with its weight, the lower bound for all composites at C = 384, and the specialized local mean-square estimate. Each uses the pinned RH theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6.2 Astra]
+      framework: OpenAI
+      tool_setup: AI-assisted mathematical research, Lean formalization and verification.
+      cost: {wall_time: not tracked, spend_usd: not tracked, hardware: not tracked}
+  spend_usd: not tracked
+fidelity:
+  divergences: Theorem 1.1 in the preprint assumes RH. The formal proof supplies it from the pinned RH development and preserves the theorem’s threshold, strict prime ranges, open interval, count and weight. The closed-interval conclusion is restricted to composites. The paper’s separate Theorem 1.2 for every fixed C lies outside this selection.
+review:
+  status: self-assessed
+  notes: Local compilation and axiom checks cover the three submitted theorems. Independent human review of this combined formalization has not been established.
+alignment:
+  namespace: Erdos462Palomar
+  statements:
+    - {source: "Theorem 1.1", lean: Erdos462Palomar.balanced_semiprimes, module: Erdos462Solution, status: proved}
+    - {source: "Composite-sum consequence of Theorem 1.1", lean: Erdos462Palomar.composite_sum_384, module: Erdos462Solution, status: proved}
+    - {source: "Chirre and Hagen, §3, inequality (3.6) at the stated parameters", lean: Erdos462Palomar.local_mean_square, module: Erdos462Solution, status: proved}

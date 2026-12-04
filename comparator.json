@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Erdos462Challenge",
+  "solution_module": "Erdos462Solution",
+  "theorem_names": [
+    "Erdos462Palomar.balanced_semiprimes",
+    "Erdos462Palomar.composite_sum_384",
+    "Erdos462Palomar.local_mean_square"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

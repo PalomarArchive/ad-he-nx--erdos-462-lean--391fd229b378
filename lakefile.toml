@@ -1,0 +1,30 @@
+name = "erdos462"
+version = "1.0.0"
+defaultTargets = ["Erdos462", "WithAlpoge", "Erdos462Challenge", "Erdos462Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "2a9233e5be32675476ae438bef6f6dd4ba93eb64"
+
+[[require]]
+name = "GRH"
+git = "https://github.com/leanprover-community/riemann-hypothesis"
+rev = "c72fa175a5edcfeeed9f7bda4cee0fe295f428ae"
+
+[[lean_lib]]
+name = "Erdos462"
+
+[[lean_lib]]
+name = "WithAlpoge"
+
+[[lean_lib]]
+name = "Erdos462Challenge"
+
+[[lean_lib]]
+name = "Erdos462Solution"
